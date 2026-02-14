@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* Vintage newspaper color palette */
+:root {
+  --parchment: #f4f0e8;
+  --parchment-dark: #e8e0d0;
+  --ink: #2c2c2c;
+  --ink-light: #4a4a4a;
+  --charcoal: #333333;
+  --charcoal-dark: #1a1a1a;
+  --sepia: #8b7355;
+  --sepia-light: #a89279;
+  --rule-color: #2c2c2c;
+  --aged-white: #faf8f2;
+
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-fraktur: "UnifrakturMaguntia", cursive;
+  --font-lora: "Lora", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-lora);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Newspaper texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--parchment-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sepia);
+  border-radius: 4px;
+}
